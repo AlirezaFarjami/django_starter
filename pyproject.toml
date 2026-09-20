@@ -1,0 +1,44 @@
+[project]
+name = "django-starter"
+version = "0.1.0"
+description = "Production-ready Django REST Framework starter with JWT auth, Docker, Redis and PostgreSQL."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "django>=6.0",
+    "djangorestframework>=3.16.1",
+    "djangorestframework-simplejwt>=5.5.1",
+    "djoser>=2.3.3",
+    "django-cors-headers>=4.9.0",
+    "django-redis>=6.0.0",
+    "dj-database-url>=3.0.1",
+    "psycopg2-binary>=2.9.10",
+    "redis>=6.4.0",
+    "python-dotenv>=1.1.1",
+    "pyjwt>=2.10.1",
+    "google-auth>=2.48.0",
+    "httpx>=0.28.1",
+    "pydantic>=2.11.7",
+    "drf-spectacular>=0.29.0",
+    "gunicorn>=26.0.0",
+    "whitenoise>=6.12.0",
+    "jdatetime>=6.1.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.14.0",
+    "django-stubs>=5.2.7",
+    "django-stubs-ext>=5.2.7",
+    "djangorestframework-stubs>=3.16.4",
+    "pytest>=9.0.1",
+    "pytest-django>=4.11.1",
+    "model-bakery>=1.20.0",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

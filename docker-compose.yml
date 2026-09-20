@@ -1,0 +1,83 @@
+services:
+  web:
+    build: .
+    ports:
+      - "${WEB_PORT:-8000}:8000"
+    # Secrets and host-specific config (SECRET_KEY, ALLOWED_HOSTS,
+    # SECURE_SSL_REDIRECT, mail, ...) come from .env — see .env.example.
+    env_file:
+      - .env
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.prod
+      DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/app
+      REDIS_URL: redis://:${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}@redis:6379/0
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health/')",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+    volumes:
+      # Uploaded files must survive container replacement.
+      - media:/app/media
+      # Rotating app log (see LOGGING in prod.py), kept across deploys.
+      - logs:/app/logs
+
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d app"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    volumes:
+      # Postgres 18 keeps its cluster in a versioned subdir under this path
+      # (PGDATA=/var/lib/postgresql/18/docker), not in .../data as 17 did.
+      - pgdata18:/var/lib/postgresql
+
+  redis:
+    image: redis:8.10.1-alpine
+    # AOF persistence: OTPs and the JWT blacklist must survive a restart.
+    command:
+      [
+        "redis-server",
+        "--requirepass",
+        "${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}",
+        "--appendonly",
+        "yes",
+      ]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}
+    restart: unless-stopped
+    volumes:
+      - redisdata:/data
+
+volumes:
+  # The pre-18 cluster lives on in the `<project>_pgdata` volume; keep it for
+  # rollback and remove it by hand once 18 is proven in prod.
+  pgdata18:
+  redisdata:
+  media:
+  logs:

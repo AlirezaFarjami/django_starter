@@ -1,0 +1,48 @@
+{% extends "panel/base.html" %}
+{% load jalali panel_labels %}
+
+{% block title %}هشدارهای امنیتی{% endblock %}
+{% block page_header %}{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <h3 class="card-title">هشدارهای امنیتی</h3>
+    <div class="card-subtitle">
+      هر ردیف یک قفل‌شدن است: پس از چند تلاش ناموفق پیاپی، آن شناسه برای مدتی قفل می‌شود.
+    </div>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-vcenter card-table">
+      <thead>
+        <tr>
+          <th>زمان</th>
+          <th>نوع</th>
+          <th>شناسه</th>
+          <th>IP</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for alert in alerts %}
+        <tr>
+          <td class="text-nowrap text-secondary">{{ alert.created_at|jalali }}</td>
+          <td><span class="badge bg-red-lt">{{ alert.type|security_alert_fa }}</span></td>
+          <td class="ltr font-monospace wrap-anywhere">{{ alert.identifier }}</td>
+          <td class="ltr font-monospace text-nowrap">{{ alert.ip_address|default:"—" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="4">
+            <div class="empty">
+              <p class="empty-title">هشداری ثبت نشده است.</p>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% include "panel/includes/pagination.html" %}
+{% endblock %}

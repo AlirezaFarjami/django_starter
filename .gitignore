@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Environment / secrets
+.env
+*.env
+!.env.example
+
+# Django
+db.sqlite3
+general.log
+logs/
+media/
+staticfiles/
+
+# Tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

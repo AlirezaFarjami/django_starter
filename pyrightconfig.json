@@ -1,0 +1,5 @@
+{
+  "reportUnreachable": false,
+  "reportIncompatibleVariableOverride": false,
+  "reportAttributeAccessIssue": false
+}

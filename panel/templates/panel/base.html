@@ -1,0 +1,101 @@
+{% load static %}<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{% block title %}پایش{% endblock %} · پنل پایش</title>
+{% comment %}
+Tabler is vendored (not CDN-loaded): the panel must render on a server whose
+egress to public CDNs isn't guaranteed, and prod hashes statics via WhiteNoise.
+The RTL build is the one Tabler ships for dir="rtl" — do not swap in tabler.min.css.
+{% endcomment %}
+<link rel="stylesheet" href="{% static 'panel/vendor/tabler.rtl.min.css' %}">
+<style>
+  /* Persian face first; the rest of Tabler's stack stays as the fallback. */
+  :root {
+    --tblr-font-sans-serif: Vazirmatn, -apple-system, "Segoe UI", Roboto,
+                            "Helvetica Neue", Tahoma, sans-serif;
+  }
+  /* Ids, phone numbers and question codes read left-to-right inside RTL cells. */
+  .ltr { direction: ltr; unicode-bidi: isolate; text-align: right; }
+  /* Question and free-text answer cells: user text can be one unbroken token. */
+  .wrap-anywhere { overflow-wrap: anywhere; }
+  .unanswered td { background: var(--tblr-bg-surface-tertiary); }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="navbar navbar-expand-md navbar-light d-print-none">
+    <div class="container-xl">
+      {% comment %}
+      Brand slot: drop the project's own logo in static/brand/ (a project-level
+      STATICFILES_DIRS entry) and swap this text for an <img>.
+      {% endcomment %}
+      <span class="navbar-brand pe-0 pe-md-3">
+        <a href="{% url 'panel:dashboard' %}">پنل پایش</a>
+      </span>
+      {% with url_name=request.resolver_match.url_name %}
+      <ul class="navbar-nav flex-row flex-wrap gap-1">
+        <li class="nav-item">
+          <a class="nav-link {% if url_name == 'dashboard' %}active{% endif %}" href="{% url 'panel:dashboard' %}">
+            <span class="nav-link-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></svg>
+            </span>
+            <span class="nav-link-title">داشبورد</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if 'user' in url_name %}active{% endif %}" href="{% url 'panel:user-list' %}">
+            <span class="nav-link-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/></svg>
+            </span>
+            <span class="nav-link-title">کاربران</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if 'alert' in url_name %}active{% endif %}" href="{% url 'panel:alert-list' %}">
+            <span class="nav-link-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z"/><path d="M12 16h.01"/></svg>
+            </span>
+            <span class="nav-link-title">هشدارهای امنیتی</span>
+          </a>
+        </li>
+      </ul>
+      {% endwith %}
+      <div class="navbar-nav flex-row ms-auto">
+        <a class="nav-link text-secondary" href="{% url 'admin:index' %}">
+          پنل مدیریت جنگو
+          <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6"/><path d="M11 13l9 -9"/><path d="M15 4h5v5"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-wrapper">
+    {% comment %}
+    Pages whose title would only repeat the active nav item drop the whole
+    header by overriding this block with nothing.
+    {% endcomment %}
+    {% block page_header %}
+    <div class="page-header d-print-none">
+      <div class="container-xl">
+        <div class="row g-2 align-items-center">
+          <div class="col">
+            {% block page_pretitle %}{% endblock %}
+            <h2 class="page-title">{% block page_title %}{% endblock %}</h2>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endblock %}
+
+    <div class="page-body">
+      <div class="container-xl">
+        {% block content %}{% endblock %}
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
