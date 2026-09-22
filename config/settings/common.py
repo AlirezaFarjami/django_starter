@@ -180,6 +180,13 @@ REST_FRAMEWORK = {
     "ALLOWED_VERSIONS": ["v1"],
     "DEFAULT_AUTHENTICATION_CLASSES": ("users.authentication.CookieJWTAuthentication",),
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+    # Requests reach this API through the frontend's BFF, so REMOTE_ADDR is
+    # that server, not the caller. Throttle on the last X-Forwarded-For hop
+    # instead, which the BFF sets from its own caller. Only safe while nothing
+    # but the proxy can reach this port - a directly reachable Django would
+    # let anyone forge the header and walk past every rate limit. Raise to 2
+    # if another trusted proxy is ever added in front of the frontend.
+    "NUM_PROXIES": 1,
     "DEFAULT_THROTTLE_CLASSES": [
         "rest_framework.throttling.AnonRateThrottle",
         "rest_framework.throttling.UserRateThrottle",
