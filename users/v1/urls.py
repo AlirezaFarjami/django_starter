@@ -13,7 +13,7 @@ from .views.password_change_views import (
 
 app_name = "users_v1"
 
-me_view = CustomUserViewSet.as_view({"get": "me"})
+me_view = CustomUserViewSet.as_view({"get": "me", "patch": "me"})
 upsert_identifier_view = CustomUserViewSet.as_view({"post": "upsert_identifier"})
 
 urlpatterns = [

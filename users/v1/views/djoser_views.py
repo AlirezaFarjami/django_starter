@@ -13,7 +13,11 @@ from users.services.identifier_service import Identifier
 from users.services.notifier import Notifier
 from users.services.otp_service import OTPService
 from users.services.security_service import client_ip
-from users.v1.serializers import CustomUserSerializer, UpsertIdentifierSerializer
+from users.v1.serializers import (
+    CustomUserSerializer,
+    CustomUserUpdateSerializer,
+    UpsertIdentifierSerializer,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -59,6 +63,12 @@ class CustomUserViewSet(UserViewSet):
         return super().get_object()
 
     def get_serializer_class(self):
+        # djoser routes every `me` method through SERIALIZERS.current_user,
+        # where email and phone are writable - fine for reading, wrong for a
+        # PATCH the user sends themselves. Writes get the narrower serializer.
+        if self.action == "me" and self.request.method in ("PUT", "PATCH"):
+            return CustomUserUpdateSerializer
+
         serializer = self.serializer_action_classes.get(self.action)
         if serializer:
             return serializer

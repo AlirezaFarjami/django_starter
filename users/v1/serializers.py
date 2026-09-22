@@ -81,6 +81,35 @@ class CustomUserSerializer(BaseUserSerializer):
         fields = BaseUserSerializer.Meta.fields + ("phone",)
 
 
+class CustomUserUpdateSerializer(serializers.ModelSerializer):
+    """Self-service profile edit, used by `PATCH /auth/me/`.
+
+    Only `username` is writable. `email` and `phone` stay read-only here on
+    purpose: they are proof-of-ownership fields and change only through
+    `upsert_identifier`, which requires an OTP sent to the new identifier.
+    Exposing them on a plain PATCH would hand an attacker with a stolen
+    session a way around that check.
+
+    The field list mirrors CustomUserSerializer so a client can keep using one
+    user shape for both the read and the update response.
+    """
+
+    class Meta:
+        model = get_user_model()
+        fields = ("id", "email", "username", "phone")
+        read_only_fields = ("id", "email", "phone")
+        # The column is nullable (User.save fills a blank one with the user's
+        # own UUID), so without this a blank PATCH would silently reset the
+        # username to a UUID instead of failing.
+        extra_kwargs = {
+            "username": {
+                "required": True,
+                "allow_null": False,
+                "allow_blank": False,
+            },
+        }
+
+
 class PasswordChangeSerializer(serializers.Serializer):
     old_password = serializers.CharField(write_only=True)
     new_password = serializers.CharField(write_only=True)

@@ -3,6 +3,9 @@
 Baseline hardening applied to the Ubuntu 24.04 dev/CI server before running any
 services. Re-run these on any fresh box. Ordered so you never lock yourself out.
 
+This is the first part of the [server setup sequence](README.md). Before making
+an application public, also complete [Nginx, HTTPS and certificate renewal](nginx-https-cdn.md).
+
 **Rule for every SSH/firewall change:** keep your current session open and test
 the change in a *second* terminal before trusting it.
 
@@ -89,6 +92,17 @@ sudo ufw status verbose
 
 GitLab Runner needs no inbound rule — it polls GitLab outbound.
 
+For host Nginx, bind application container ports to loopback. This starter's
+Compose file currently publishes `${WEB_PORT:-8000}:8000` on all interfaces;
+replace that mapping in the deployment with `127.0.0.1:${WEB_PORT:-8000}:8000`.
+Check the rendered `docker compose config` privately and verify reachability
+from another machine. Docker-published ports can bypass ufw's normal filtering.
+[Docker firewall guidance](https://docs.docker.com/engine/network/packet-filtering-firewalls/#docker-and-ufw).
+
+A CDN-only origin can further restrict ports 80/443 to the provider's current
+published IPv4/IPv6 ranges. Verify the ACME validation route before tightening
+these rules; certificate renewal must still reach the origin through the CDN.
+
 ---
 
 ## 4. fail2ban
@@ -145,3 +159,15 @@ ls /var/run/reboot-required 2>/dev/null && sudo reboot
 ```
 
 Servers stay on **UTC**; convert to local time at the application/UI layer.
+
+---
+
+## 7. Publish the application with managed HTTPS
+
+Continue with [Nginx, HTTPS and certificate renewal](nginx-https-cdn.md).
+Opening port 443 is not a completed TLS setup: each public hostname needs a
+valid certificate, a proven renewal method, and a reload hook. Behind a CDN,
+verify both the public edge and the origin connection.
+
+Handoff is complete when the [infrastructure acceptance checks](README.md#handoff)
+pass and the project's hostnames, renewal owner, monitoring and rollback are recorded.
