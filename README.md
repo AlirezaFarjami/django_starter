@@ -115,7 +115,7 @@ Add a domain app next to `users/` and follow the same layout: `models.py`, `serv
 
 Staff-only, read-only panel at `/panel/` (Django templates, admin session login): dashboard with account stats, user lookup, and the security-alert log. Editing stays in the Django admin.
 
-UI is [Tabler](https://tabler.io) — the RTL build, vendored at `panel/static/panel/vendor/tabler.rtl.min.css` (no CDN; served by WhiteNoise in prod). To upgrade, re-download that one file from `@tabler/core@<version>/dist/css/tabler.rtl.min.css`. Brand assets (navbar logo, tab icon) belong in `static/brand/` — a project-level `STATICFILES_DIRS` entry, so the Django admin can use the icon too. The starter ships none: add the project's own and wire it up in `panel/templates/panel/base.html` (navbar brand) and `templates/admin/base_site.html` (favicon).
+UI is [Tabler](https://tabler.io) — the RTL build, vendored at `panel/static/panel/vendor/tabler.rtl.min.css` (no CDN; served by WhiteNoise in prod). To upgrade, re-download that one file from `@tabler/core@<version>/dist/css/tabler.rtl.min.css`. Brand assets (navbar logo, tab icon) belong in `static/brand/` — a project-level `STATICFILES_DIRS` entry, so the Django admin can use the icon too. The starter ships a placeholder `static/brand/icon.png`, already linked as the tab icon in `panel/templates/panel/base.html` and `templates/admin/base_site.html`: replace the file with the project's own, and swap the navbar brand text in `base.html` for a logo.
 
 Panel labels are Persian; model `TextChoices` labels stay English for the API. The wording lives in `panel/vocabulary.py`, exposed to templates by the `panel_labels` filters.
 

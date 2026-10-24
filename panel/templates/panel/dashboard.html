@@ -6,7 +6,7 @@
 
 {% block content %}
 <div class="row row-deck row-cards">
-  <div class="col-sm-6 col-lg-3">
+  <div class="col-6 col-lg-3">
     <div class="card card-sm">
       <div class="card-body">
         <div class="subheader">کاربران</div>
@@ -15,7 +15,7 @@
       </div>
     </div>
   </div>
-  <div class="col-sm-6 col-lg-3">
+  <div class="col-6 col-lg-3">
     <div class="card card-sm">
       <div class="card-body">
         <div class="subheader">کاربران فعال</div>
@@ -24,7 +24,7 @@
       </div>
     </div>
   </div>
-  <div class="col-sm-6 col-lg-3">
+  <div class="col-6 col-lg-3">
     <div class="card card-sm">
       <div class="card-body">
         <div class="subheader">ورود با Google</div>
@@ -33,7 +33,7 @@
       </div>
     </div>
   </div>
-  <div class="col-sm-6 col-lg-3">
+  <div class="col-6 col-lg-3">
     <div class="card card-sm">
       <div class="card-body">
         <div class="subheader">هشدارهای امنیتی</div>
@@ -52,7 +52,7 @@
         </div>
       </div>
       <div class="table-responsive">
-        <table class="table table-vcenter card-table">
+        <table class="table table-vcenter card-table table-stack">
           <thead>
             <tr><th>زمان</th><th>نوع</th><th>شناسه</th><th>IP</th></tr>
           </thead>
@@ -88,14 +88,14 @@
         </div>
       </div>
       <div class="table-responsive">
-        <table class="table table-vcenter card-table">
+        <table class="table table-vcenter card-table table-stack">
           <thead>
             <tr><th>شناسه</th><th>ایمیل</th><th>تلفن</th><th>تاریخ عضویت</th></tr>
           </thead>
           <tbody>
             {% for user in recent_users %}
             <tr>
-              <td class="ltr font-monospace text-nowrap">
+              <td class="ltr font-monospace text-nowrap stack-bare">
                 <a href="{% url 'panel:user-detail' user.pk %}">{{ user.pk }}</a>
               </td>
               <td>{{ user.email|default:"—" }}</td>

@@ -12,13 +12,13 @@
 </div>
 {% endblock %}
 
-{% block page_title %}کاربر <span class="ltr font-monospace ms-2">{{ monitored_user.pk }}</span>{% endblock %}
+{% block page_title %}کاربر <span class="ltr font-monospace title-id ms-2">{{ monitored_user.pk }}</span>{% endblock %}
 
 {% block content %}
 <div class="card mb-3">
   <div class="card-body">
     <div class="datagrid">
-      <div class="datagrid-item">
+      <div class="datagrid-item datagrid-wide">
         <div class="datagrid-title">ایمیل</div>
         <div class="datagrid-content">{{ monitored_user.email|default:"—" }}</div>
       </div>
@@ -26,7 +26,7 @@
         <div class="datagrid-title">تلفن</div>
         <div class="datagrid-content ltr font-monospace">{{ monitored_user.phone|default:"—" }}</div>
       </div>
-      <div class="datagrid-item">
+      <div class="datagrid-item datagrid-wide">
         <div class="datagrid-title">روش‌های ورود</div>
         <div class="datagrid-content">
           <span class="badge bg-blue-lt">OTP</span>
@@ -34,7 +34,7 @@
           {% if monitored_user.google_id %}<span class="badge bg-blue-lt">Google</span>{% endif %}
         </div>
       </div>
-      <div class="datagrid-item">
+      <div class="datagrid-item datagrid-wide">
         <div class="datagrid-title">وضعیت‌ها</div>
         <div class="datagrid-content">
           {% if monitored_user.is_active %}

@@ -1,5 +1,13 @@
 {% extends "admin/base.html" %}
-{% load i18n %}
+{% load i18n static %}
+
+{% comment %}
+Admin templates all call {{ block.super }} in extrahead, so declaring the
+favicon once here reaches every admin page.
+{% endcomment %}
+{% block extrahead %}
+<link rel="icon" href="{% static 'brand/icon.png' %}" type="image/png">
+{% endblock %}
 
 {% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
 

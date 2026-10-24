@@ -1,0 +1,222 @@
+/* Staff panel styles, layered over the vendored Tabler RTL build. */
+
+/* IRANYekanX, self-hosted for the same reason as Tabler. Only the weights
+   Tabler uses: 400 body, 500 medium, 600 bold and headings, 700 <strong>. */
+@font-face { font-family: IRANYekanX; font-weight: 400; font-display: swap;
+             src: url("fonts/IRANYekanX-Regular.woff2") format("woff2"); }
+@font-face { font-family: IRANYekanX; font-weight: 500; font-display: swap;
+             src: url("fonts/IRANYekanX-Medium.woff2") format("woff2"); }
+@font-face { font-family: IRANYekanX; font-weight: 600; font-display: swap;
+             src: url("fonts/IRANYekanX-DemiBold.woff2") format("woff2"); }
+@font-face { font-family: IRANYekanX; font-weight: 700; font-display: swap;
+             src: url("fonts/IRANYekanX-Bold.woff2") format("woff2"); }
+
+/* Type scale, after Material 3. Persian glyphs run smaller than Latin at the
+   same size, so the caption tier is 13px, and the tall script gets more line
+   height. Sizes are rem so browser zoom and font settings still apply. */
+:root {
+  --panel-font-headline-md: 1.75rem; /* 28/40  dashboard figures */
+  --panel-font-headline-sm: 1.5rem;  /* 24/36  page title */
+  --panel-font-title-md: 1rem;       /* 16/24  card titles */
+  --panel-font-body-md: .875rem;     /* 14/24  body text, tables */
+  --panel-font-body-sm: .8125rem;    /* 13/22  captions, hints, badges */
+  --panel-leading-body: 1.7142857143;
+  --panel-leading-sm: 1.375rem;
+
+  /* Persian face first; the rest of Tabler's stack stays as the fallback. */
+  --tblr-font-sans-serif: IRANYekanX, -apple-system, "Segoe UI", Roboto,
+                          "Helvetica Neue", Tahoma, sans-serif;
+  --tblr-body-font-size: var(--panel-font-body-md);
+  --tblr-body-line-height: var(--panel-leading-body);
+  --tblr-font-size-h1: var(--panel-font-headline-md);
+  --tblr-font-size-h2: var(--panel-font-headline-sm);
+  --tblr-font-size-h3: var(--panel-font-title-md);
+  --tblr-font-size-h4: var(--panel-font-body-md);
+  --tblr-font-size-h5: var(--panel-font-body-sm);
+  --tblr-font-size-h6: var(--panel-font-body-sm);
+  --tblr-line-height-h1: 2.5rem;
+  --tblr-line-height-h2: 2.25rem;
+  --tblr-line-height-h3: 1.5rem;
+  --tblr-line-height-h4: 1.5rem;
+  --tblr-line-height-h5: 1.375rem;
+  --tblr-line-height-h6: 1.375rem;
+}
+/* Tabler sizes these in em, so they shrink again when nested (badges hit
+   10.5px inside small text). Pin them to the scale instead. */
+.small, small, .form-hint, .invalid-feedback { font-size: var(--panel-font-body-sm); line-height: var(--panel-leading-sm); }
+.badge { --tblr-badge-font-size: var(--panel-font-body-sm); letter-spacing: normal; }
+.btn-sm, .btn-group-sm > .btn { --tblr-btn-font-size: var(--panel-font-body-sm); }
+.empty-title { font-size: var(--panel-font-title-md); line-height: 1.5rem; }
+/* Tabler's label style is caps with letter-spacing: caps mean nothing in
+   Persian and the spacing pulls joined letters apart. */
+.subheader, .datagrid-title, .page-pretitle, .table thead th {
+  text-transform: none; letter-spacing: normal; line-height: var(--panel-leading-sm);
+  font-size: var(--panel-font-body-sm);
+}
+.table thead th { font-size: var(--panel-font-body-md); }
+
+/* Colour (WCAG 2.2 AA). Tabler's tints (e.g. #2fb344 text on its own 10% tint,
+   2.5:1) fail, so each hue keeps its family but gets a darker "ink" for text,
+   and fills are 20% tints with an edge (10% is 1.07:1 and vanishes on a bright,
+   cool screen). Primary is Tabler's blue darkened to 5.5:1 on the page grey;
+   a project swaps in its brand colour here (all six --tblr-primary/link vars). */
+:root {
+  --panel-ink-green: #1d6e2a;
+  --panel-ink-red: #ac2424;
+  --panel-ink-purple: #8d2ea4;
+  --panel-ink-blue: #055aa9;
+  --panel-ink-yellow: #8a5900;
+  --panel-ink-gray: #575d68;
+  --panel-ink-primary: #084d91;
+
+  --tblr-primary: #055aa9;
+  --tblr-primary-rgb: 5, 90, 169;
+  --tblr-primary-darken: #084d91;
+  --tblr-primary-lt: #e3ecf6;
+  --tblr-primary-lt-rgb: 227, 236, 246;
+  --tblr-link-color: #055aa9;
+  --tblr-link-color-rgb: 5, 90, 169;
+  --tblr-link-hover-color: #084d91;
+  --tblr-link-hover-color-rgb: 8, 77, 145;
+  --tblr-secondary: #545d6b;
+  --tblr-secondary-rgb: 84, 93, 107;
+  --tblr-gray-500: #545d6b;
+  --tblr-muted: #545d6b;
+  --tblr-muted-rgb: 84, 93, 107;
+
+  /* Page grey 1.25:1 from the white cards, table headers 1.21:1 (at 1.04-1.09
+     the grey only showed with night light on); dividers 1.6:1; field edges
+     3.4:1 (WCAG 1.4.11). */
+  --tblr-body-bg: #e2e6ec;
+  --tblr-bg-surface-secondary: #e2e6ec;
+  --tblr-bg-surface-tertiary: #e6eaf0;
+  --panel-line: #c4ccd7;
+  --panel-control: #7a8596;
+  --tblr-border-color: var(--panel-line);
+  --tblr-border-color-translucent: var(--panel-line);
+  --tblr-shadow-card: 0 1px 3px rgba(31, 41, 55, .14);
+}
+.form-control, .form-select, .form-check-input, .input-group-text { border-color: var(--panel-control); }
+.form-check-input:checked { border-color: var(--tblr-primary); }
+.text-success { color: var(--panel-ink-green) !important; }
+.text-danger { color: var(--panel-ink-red) !important; }
+
+/* Every Tabler "-lt" tint: exact hue on the fill and edge, ink on the text. */
+:where([class*="bg-"][class*="-lt"]) { --hue: #6b7280; --ink: var(--panel-ink-gray); }
+.bg-green-lt { --hue: var(--tblr-green); --ink: var(--panel-ink-green); }
+.bg-red-lt { --hue: var(--tblr-red); --ink: var(--panel-ink-red); }
+.bg-purple-lt { --hue: var(--tblr-purple); --ink: var(--panel-ink-purple); }
+.bg-blue-lt { --hue: var(--tblr-blue); --ink: var(--panel-ink-blue); }
+.bg-yellow-lt { --hue: var(--tblr-yellow); --ink: var(--panel-ink-yellow); }
+.bg-primary-lt { --hue: var(--tblr-primary); --ink: var(--panel-ink-primary); }
+[class*="bg-"][class*="-lt"] {
+  color: var(--ink) !important;
+  background-color: color-mix(in srgb, var(--hue) 20%, #fff) !important;
+}
+.badge[class*="bg-"][class*="-lt"] { border: 1px solid color-mix(in srgb, var(--hue) 45%, #fff); }
+
+/* Tabler hard-codes .btn-link to a lighter blue. */
+.btn-link { color: var(--tblr-link-color); }
+::placeholder { color: var(--tblr-secondary); opacity: 1; }
+
+a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--tblr-primary); outline-offset: 2px; border-radius: 4px;
+}
+.navbar .nav-link.active { color: var(--tblr-primary); font-weight: 600;
+                           box-shadow: inset 0 -2px 0 var(--tblr-primary); }
+.card-table tbody tr:hover > td { background: var(--tblr-bg-surface-tertiary); }
+
+/* Tabler makes badges unselectable; ours carry values staff copy. A click on
+   an id (not a link) selects all of it. */
+.badge { user-select: text; }
+.font-monospace:not(a) { user-select: all; }
+
+/* Ids and phone numbers read left-to-right inside RTL cells. */
+.ltr { direction: ltr; unicode-bidi: isolate; text-align: right; }
+/* User text can be one unbroken token. */
+.wrap-anywhere { overflow-wrap: anywhere; }
+.title-id { font-size: var(--panel-font-title-md); font-weight: 400; }
+
+/* ---------------------------------------------------------------------------
+   Phones. Layout follows the viewport width, target sizes follow the pointer:
+   44px is the Apple/WCAG 2.5.5 target, and 16px inputs stop iOS zooming the
+   page when a field is focused.
+   --------------------------------------------------------------------------- */
+@media (pointer: coarse) {
+  .btn { min-height: 2.75rem; }
+  .btn-sm, .btn-group-sm > .btn { min-height: 2.5rem; padding-inline: .75rem; }
+  .form-control, .form-select { min-height: 2.75rem; font-size: 1rem; }
+  .page-link { min-height: 2.75rem; display: inline-flex; align-items: center; }
+  /* Text links inside cells: grow the hit area without moving anything. */
+  td a:not(.btn), .card-title a, .datagrid-content a, .navbar-brand a, .page-pretitle a {
+    display: inline-block; padding: .625rem .5rem; margin: -.625rem -.5rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  :root { --panel-tabbar: 3.5rem; }
+  .page-wrapper { padding-bottom: calc(var(--panel-tabbar) + env(safe-area-inset-bottom, 0px) + 1rem); }
+  .page-body { margin-top: 1rem; }
+  .page-header { margin-block: 1rem; }
+  .page-title { font-size: 1.25rem; line-height: 1.75rem; flex-wrap: wrap; gap: .25rem .5rem; }
+  .title-id { font-size: var(--panel-font-body-sm); overflow-wrap: anywhere; }
+
+  /* Top bar keeps brand + admin link; the sections become a tab bar under the
+     thumb (Material: bottom navigation for 3-5 destinations). */
+  .navbar > .container-xl { flex-wrap: nowrap; justify-content: space-between; }
+  .navbar .navbar-nav.ms-auto .nav-link { min-height: 2.75rem; display: flex; align-items: center; }
+  .navbar > .container-xl > .navbar-nav:not(.ms-auto) {
+    position: fixed; inset-inline: 0; bottom: 0; z-index: 1030;
+    display: flex; flex-direction: row; flex-wrap: nowrap; gap: 0 !important;
+    margin: 0; padding: 0 0 env(safe-area-inset-bottom, 0px);
+    background: var(--tblr-bg-surface);
+    border-top: 1px solid var(--tblr-border-color);
+    box-shadow: 0 -1px 3px rgba(31, 41, 55, .08);
+  }
+  .navbar > .container-xl > .navbar-nav:not(.ms-auto) .nav-item { flex: 1 1 0; min-width: 0; }
+  .navbar > .container-xl > .navbar-nav:not(.ms-auto) .nav-link {
+    flex-direction: column; justify-content: center; align-items: center; gap: .125rem;
+    min-height: var(--panel-tabbar); padding: .375rem .125rem;
+    font-size: var(--panel-font-body-sm); line-height: 1.25rem; text-align: center;
+    box-shadow: none;
+  }
+  .navbar > .container-xl > .navbar-nav:not(.ms-auto) .nav-link.active {
+    box-shadow: inset 0 3px 0 var(--tblr-primary); background: var(--tblr-primary-lt);
+  }
+  .navbar .nav-link-icon { margin: 0; }
+
+  /* Row = card. Cells become "title  value" lines (panel.js copies the column
+     title into data-label); .stack-bare = the row's own content, no title. */
+  .table-stack, .table-stack tbody { display: block; }
+  .table-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .table-stack tbody tr {
+    display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1rem; row-gap: .125rem;
+    padding: .75rem 1rem; border-bottom: 1px solid var(--tblr-border-color);
+  }
+  .table-stack tbody tr:last-child { border-bottom: 0; }
+  .table-stack tbody td {
+    display: flex; flex: 1 0 100%; align-items: baseline; justify-content: flex-start; gap: .5rem;
+    min-width: 0; padding: .125rem 0; border: 0; overflow-wrap: anywhere; white-space: normal;
+  }
+  .table-stack tbody td.ltr { flex-direction: row-reverse; } /* ltr cells flip the flex axis */
+  .table-stack td[data-label]::before {
+    content: attr(data-label); flex: none; min-width: 5rem; color: var(--tblr-secondary);
+    font-size: var(--panel-font-body-sm); font-family: var(--tblr-font-sans-serif);
+    direction: rtl; unicode-bidi: isolate; text-align: start;
+  }
+  .table-stack td.stack-bare { display: block; }
+  .table-stack td.stack-bare::before { display: none; }
+
+  /* Pager: summary on top, then Previous / Next as two equal buttons. */
+  .pager > p { flex: 1 0 100%; text-align: center; }
+  .pager .pagination { flex: 1 0 100%; gap: .75rem; }
+  .pager .page-item { flex: 1 1 0; }
+  .pager .page-link { width: 100%; justify-content: center; gap: .25rem;
+                      border: 1px solid var(--tblr-border-color); background: var(--tblr-bg-surface); }
+  .pager .page-item.disabled .page-link { opacity: .5; }
+
+  /* Detail grids: two short facts per row, long ones full width. */
+  .datagrid { --tblr-datagrid-padding: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .datagrid-wide { grid-column: 1 / -1; }
+  .datagrid-content { overflow-wrap: anywhere; }
+}
