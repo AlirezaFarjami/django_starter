@@ -1,7 +1,5 @@
 /* Staff panel styles, layered over the vendored Tabler RTL build. */
 
-/* IRANYekanX, self-hosted for the same reason as Tabler. Only the weights
-   Tabler uses: 400 body, 500 medium, 600 bold and headings, 700 <strong>. */
 @font-face { font-family: IRANYekanX; font-weight: 400; font-display: swap;
              src: url("fonts/IRANYekanX-Regular.woff2") format("woff2"); }
 @font-face { font-family: IRANYekanX; font-weight: 500; font-display: swap;
@@ -10,6 +8,8 @@
              src: url("fonts/IRANYekanX-DemiBold.woff2") format("woff2"); }
 @font-face { font-family: IRANYekanX; font-weight: 700; font-display: swap;
              src: url("fonts/IRANYekanX-Bold.woff2") format("woff2"); }
+@font-face { font-family: IRANYekanX; font-weight: 800; font-display: swap;
+             src: url("fonts/IRANYekanX-ExtraBold.woff2") format("woff2"); }
 
 /* Type scale, after Material 3. Persian glyphs run smaller than Latin at the
    same size, so the caption tier is 13px, and the tall script gets more line
@@ -55,47 +55,43 @@
 }
 .table thead th { font-size: var(--panel-font-body-md); }
 
-/* Colour (WCAG 2.2 AA). Tabler's tints (e.g. #2fb344 text on its own 10% tint,
-   2.5:1) fail, so each hue keeps its family but gets a darker "ink" for text,
-   and fills are 20% tints with an edge (10% is 1.07:1 and vanishes on a bright,
-   cool screen). Primary is Tabler's blue darkened to 5.5:1 on the page grey;
-   a project swaps in its brand colour here (all six --tblr-primary/link vars). */
+/* Shared palette for the navigation, Tabler cards and controls. */
 :root {
-  --panel-ink-green: #1d6e2a;
-  --panel-ink-red: #ac2424;
-  --panel-ink-purple: #8d2ea4;
-  --panel-ink-blue: #055aa9;
+  --panel-sidebar-width: 248px;
+  --panel-ink: #173b3a;
+  --panel-ink-green: #176c59;
+  --panel-ink-red: #a53a33;
+  --panel-ink-purple: #704191;
+  --panel-ink-blue: #255a8c;
   --panel-ink-yellow: #8a5900;
-  --panel-ink-gray: #575d68;
-  --panel-ink-primary: #084d91;
-
-  --tblr-primary: #055aa9;
-  --tblr-primary-rgb: 5, 90, 169;
-  --tblr-primary-darken: #084d91;
-  --tblr-primary-lt: #e3ecf6;
-  --tblr-primary-lt-rgb: 227, 236, 246;
-  --tblr-link-color: #055aa9;
-  --tblr-link-color-rgb: 5, 90, 169;
-  --tblr-link-hover-color: #084d91;
-  --tblr-link-hover-color-rgb: 8, 77, 145;
-  --tblr-secondary: #545d6b;
-  --tblr-secondary-rgb: 84, 93, 107;
-  --tblr-gray-500: #545d6b;
-  --tblr-muted: #545d6b;
-  --tblr-muted-rgb: 84, 93, 107;
-
-  /* Page grey 1.25:1 from the white cards, table headers 1.21:1 (at 1.04-1.09
-     the grey only showed with night light on); dividers 1.6:1; field edges
-     3.4:1 (WCAG 1.4.11). */
-  --tblr-body-bg: #e2e6ec;
-  --tblr-bg-surface-secondary: #e2e6ec;
-  --tblr-bg-surface-tertiary: #e6eaf0;
-  --panel-line: #c4ccd7;
-  --panel-control: #7a8596;
+  --panel-ink-gray: #576867;
+  --panel-ink-primary: #105143;
+  --panel-line: #d2dfd9;
+  --panel-control: #68877b;
+  --tblr-body-color: #273e3e;
+  --tblr-body-color-rgb: 39, 62, 62;
+  --tblr-body-bg: #e4e8e6;
+  --tblr-bg-surface-secondary: var(--tblr-body-bg);
+  --tblr-bg-surface-tertiary: #f3f7f5;
+  --tblr-primary: var(--panel-ink-green);
+  --tblr-primary-rgb: 23, 108, 89;
+  --tblr-primary-darken: var(--panel-ink-primary);
+  --tblr-primary-lt: #e2ece8;
+  --tblr-primary-lt-rgb: 226, 236, 232;
+  --tblr-link-color: var(--tblr-primary);
+  --tblr-link-color-rgb: var(--tblr-primary-rgb);
+  --tblr-link-hover-color: var(--panel-ink-primary);
+  --tblr-link-hover-color-rgb: 16, 81, 67;
+  --tblr-secondary: var(--panel-ink-gray);
+  --tblr-secondary-rgb: 87, 104, 103;
+  --tblr-gray-500: var(--tblr-secondary);
+  --tblr-muted: var(--tblr-secondary);
+  --tblr-muted-rgb: var(--tblr-secondary-rgb);
   --tblr-border-color: var(--panel-line);
   --tblr-border-color-translucent: var(--panel-line);
-  --tblr-shadow-card: 0 1px 3px rgba(31, 41, 55, .14);
+  --tblr-shadow-card: 0 1px 3px #173b3a0a;
 }
+
 .form-control, .form-select, .form-check-input, .input-group-text { border-color: var(--panel-control); }
 .form-check-input:checked { border-color: var(--tblr-primary); }
 .text-success { color: var(--panel-ink-green) !important; }
@@ -115,15 +111,12 @@
 }
 .badge[class*="bg-"][class*="-lt"] { border: 1px solid color-mix(in srgb, var(--hue) 45%, #fff); }
 
-/* Tabler hard-codes .btn-link to a lighter blue. */
 .btn-link { color: var(--tblr-link-color); }
 ::placeholder { color: var(--tblr-secondary); opacity: 1; }
 
 a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   outline: 2px solid var(--tblr-primary); outline-offset: 2px; border-radius: 4px;
 }
-.navbar .nav-link.active { color: var(--tblr-primary); font-weight: 600;
-                           box-shadow: inset 0 -2px 0 var(--tblr-primary); }
 .card-table tbody tr:hover > td { background: var(--tblr-bg-surface-tertiary); }
 
 /* Tabler makes badges unselectable; ours carry values staff copy. A click on
@@ -135,7 +128,171 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
 .ltr { direction: ltr; unicode-bidi: isolate; text-align: right; }
 /* User text can be one unbroken token. */
 .wrap-anywhere { overflow-wrap: anywhere; }
-.title-id { font-size: var(--panel-font-title-md); font-weight: 400; }
+.datagrid-content { overflow-wrap: anywhere; }
+
+/* The sidebar and search stay outside Tabler's content grid. */
+.panel-sidebar {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--panel-sidebar-width);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px 16px;
+  background: white;
+  border-inline-end: 1px solid var(--panel-line);
+  z-index: 1020;
+}
+.panel-icon { flex: none; }
+.panel-sidebar a, .panel-account, .panel-topbar, .panel-date, .panel-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.panel-sidebar a { color: var(--panel-ink); text-decoration: none; }
+.panel-brand { font-size: 1.25rem; font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
+.panel-brand small, .panel-identity small {
+  display: block;
+  font-size: .875rem;
+  color: var(--tblr-secondary);
+  font-weight: 400;
+}
+.panel-mark, .panel-initial, .panel-account button, .panel-search button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--tblr-primary);
+}
+.panel-mark { background: var(--tblr-primary); color: white; border-radius: 14px; }
+.panel-mark svg { width: 28px; height: 28px; }
+.panel-nav {
+  margin: 24px 0 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--panel-line);
+  overflow-y: auto;
+}
+.panel-nav a, .panel-admin {
+  padding: 10px 12px;
+  min-height: 46px;
+  margin-block: 3px;
+  font-size: .9375rem;
+  font-weight: 500;
+  border-radius: 11px;
+}
+.panel-nav a:hover, .panel-admin:hover, .panel-account button:hover, .panel-search button:hover {
+  background: var(--tblr-bg-surface-tertiary);
+}
+.panel-nav a[aria-current], .panel-initial {
+  font-weight: 700;
+  color: var(--tblr-primary);
+  background: var(--tblr-primary-lt);
+}
+.panel-nav a:focus-visible { outline-offset: -2px; }
+.panel-sidebar .panel-admin { color: var(--tblr-secondary); }
+.panel-account { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--panel-line); }
+.panel-identity { min-width: 0; font-weight: 600; }
+.panel-identity bdi { display: block; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+.panel-account form { margin-inline-start: auto; }
+.panel-workspace { margin-inline-start: var(--panel-sidebar-width); }
+.panel-topbar {
+  min-height: 78px;
+  justify-content: space-between;
+  background: #ffffffbf;
+  border-bottom: 1px solid var(--panel-line);
+  padding: 12px clamp(20px, 3vw, 40px);
+}
+.panel-date { color: var(--tblr-secondary); gap: 8px; }
+.panel-search {
+  width: min(450px, 65%);
+  gap: 0;
+  border-radius: 12px;
+  border: 1px solid var(--panel-control);
+  background: white;
+}
+.panel-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 0;
+  background: transparent;
+}
+.panel-search input:focus { outline: none; }
+.panel-search:focus-within { outline: 2px solid var(--tblr-primary); outline-offset: 2px; }
+#main { max-width: 1500px; margin-inline: auto; padding: 30px clamp(20px, 3vw, 40px); }
+.page-title {
+  margin: 0 0 24px;
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--panel-ink);
+  flex-wrap: wrap;
+}
+.card { border-radius: 18px; border: 0; overflow: hidden; }
+.card-header { min-height: 64px; justify-content: space-between; gap: 12px; }
+.card-title { color: var(--panel-ink); font-weight: 700; }
+.panel-more { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.metric-label { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-weight: 600; }
+.metric-label svg { color: var(--tblr-primary); }
+.metric-value { font-size: 2rem; font-weight: 800; color: var(--panel-ink); margin-block: 4px; }
+.metric .text-secondary { font-size: .8125rem; }
+.table thead th { background: var(--tblr-bg-surface-tertiary); color: var(--tblr-secondary); }
+.card-table td { padding-block: 15px; }
+.card-table .stack-bare a { font-weight: 600; }
+.card-table td .badge { margin-block: 2px; }
+.panel-more { padding-inline: 8px; }
+.panel-topbar .panel-search button { cursor: pointer; }
+.card .empty { padding: 22px 10px; }
+.card .empty-title { margin: 0; color: var(--tblr-secondary); font-weight: 400; }
+
+@media (max-width: 991.98px) {
+  :root { --panel-sidebar-width: 208px; }
+  .panel-brand { font-size: 1rem; }
+  .panel-date { font-size: .8125rem; }
+}
+@media (max-width: 767.98px) {
+  :root { --panel-tabbar: calc(64px + env(safe-area-inset-bottom, 0px)); }
+  html { scroll-padding-bottom: var(--panel-tabbar); }
+  .panel-sidebar {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    padding: 12px 14px;
+    gap: 4px;
+    border: none;
+  }
+  .panel-brand { margin-inline-end: auto; min-width: 0; }
+  .panel-brand small, .panel-date, .panel-initial, .panel-identity { display: none; }
+  .panel-sidebar .panel-admin { padding: 0 6px; gap: 5px; font-size: .875rem; }
+  .panel-admin svg { width: 18px; }
+  .panel-account { margin: 0; padding: 0; border: none; }
+  .panel-nav {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    display: flex;
+    height: var(--panel-tabbar);
+    margin: 0;
+    padding: 0 0 env(safe-area-inset-bottom, 0px);
+    background: white;
+    z-index: 1030;
+  }
+  .panel-nav a { flex: 1; flex-direction: column; justify-content: center; gap: 3px; font-size: .8125rem; margin: 4px; padding: 4px; }
+  .panel-workspace { margin: 0; }
+  .panel-topbar { padding: 0 14px 14px; background: white; min-height: 0; }
+  .panel-search { width: 100%; }
+  #main { padding: 20px 14px calc(var(--panel-tabbar) + 16px); }
+  .metric .card-body { padding: 14px; }
+  .metric-label { font-size: .8125rem; }
+  .metric-value { font-size: 1.65rem; }
+  .card-header { padding: 8px 16px; }
+  .card-title { font-size: .9375rem; }
+}
 
 /* ---------------------------------------------------------------------------
    Phones. Layout follows the viewport width, target sizes follow the pointer:
@@ -145,45 +302,19 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
 @media (pointer: coarse) {
   .btn { min-height: 2.75rem; }
   .btn-sm, .btn-group-sm > .btn { min-height: 2.5rem; padding-inline: .75rem; }
-  .form-control, .form-select { min-height: 2.75rem; font-size: 1rem; }
+  .panel-search input, .form-control, .form-select { min-height: 2.75rem; font-size: 1rem; }
   .page-link { min-height: 2.75rem; display: inline-flex; align-items: center; }
   /* Text links inside cells: grow the hit area without moving anything. */
-  td a:not(.btn), .card-title a, .datagrid-content a, .navbar-brand a, .page-pretitle a {
+  td a:not(.btn), .card-title a, .datagrid-content a, .page-pretitle a {
     display: inline-block; padding: .625rem .5rem; margin: -.625rem -.5rem;
   }
 }
 
 @media (max-width: 767.98px) {
-  :root { --panel-tabbar: 3.5rem; }
-  .page-wrapper { padding-bottom: calc(var(--panel-tabbar) + env(safe-area-inset-bottom, 0px) + 1rem); }
-  .page-body { margin-top: 1rem; }
-  .page-header { margin-block: 1rem; }
-  .page-title { font-size: 1.25rem; line-height: 1.75rem; flex-wrap: wrap; gap: .25rem .5rem; }
-  .title-id { font-size: var(--panel-font-body-sm); overflow-wrap: anywhere; }
-
-  /* Top bar keeps brand + admin link; the sections become a tab bar under the
-     thumb (Material: bottom navigation for 3-5 destinations). */
-  .navbar > .container-xl { flex-wrap: nowrap; justify-content: space-between; }
-  .navbar .navbar-nav.ms-auto .nav-link { min-height: 2.75rem; display: flex; align-items: center; }
-  .navbar > .container-xl > .navbar-nav:not(.ms-auto) {
-    position: fixed; inset-inline: 0; bottom: 0; z-index: 1030;
-    display: flex; flex-direction: row; flex-wrap: nowrap; gap: 0 !important;
-    margin: 0; padding: 0 0 env(safe-area-inset-bottom, 0px);
-    background: var(--tblr-bg-surface);
-    border-top: 1px solid var(--tblr-border-color);
-    box-shadow: 0 -1px 3px rgba(31, 41, 55, .08);
-  }
-  .navbar > .container-xl > .navbar-nav:not(.ms-auto) .nav-item { flex: 1 1 0; min-width: 0; }
-  .navbar > .container-xl > .navbar-nav:not(.ms-auto) .nav-link {
-    flex-direction: column; justify-content: center; align-items: center; gap: .125rem;
-    min-height: var(--panel-tabbar); padding: .375rem .125rem;
-    font-size: var(--panel-font-body-sm); line-height: 1.25rem; text-align: center;
-    box-shadow: none;
-  }
-  .navbar > .container-xl > .navbar-nav:not(.ms-auto) .nav-link.active {
-    box-shadow: inset 0 3px 0 var(--tblr-primary); background: var(--tblr-primary-lt);
-  }
-  .navbar .nav-link-icon { margin: 0; }
+  .page-title { font-size: 1.4rem; margin-bottom: 16px; }
+  .table-stack td.stack-bare a { white-space: normal; overflow-wrap: anywhere; }
+  .table-stack tbody td.ltr.text-nowrap { white-space: normal !important; }
+  .table-stack tbody td:has(.badge) { flex-wrap: wrap; }
 
   /* Row = card. Cells become "title  value" lines (panel.js copies the column
      title into data-label); .stack-bare = the row's own content, no title. */
@@ -198,7 +329,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
     display: flex; flex: 1 0 100%; align-items: baseline; justify-content: flex-start; gap: .5rem;
     min-width: 0; padding: .125rem 0; border: 0; overflow-wrap: anywhere; white-space: normal;
   }
-  .table-stack tbody td.ltr { flex-direction: row-reverse; } /* ltr cells flip the flex axis */
+  .table-stack tbody td.ltr { flex-direction: row-reverse; flex-wrap: wrap; } /* ltr cells flip the flex axis */
   .table-stack td[data-label]::before {
     content: attr(data-label); flex: none; min-width: 5rem; color: var(--tblr-secondary);
     font-size: var(--panel-font-body-sm); font-family: var(--tblr-font-sans-serif);
@@ -218,5 +349,4 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
   /* Detail grids: two short facts per row, long ones full width. */
   .datagrid { --tblr-datagrid-padding: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .datagrid-wide { grid-column: 1 / -1; }
-  .datagrid-content { overflow-wrap: anywhere; }
 }

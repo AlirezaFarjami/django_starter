@@ -8,10 +8,12 @@ top of this starter follows the same split.
 from urllib.parse import urlencode
 
 from django.contrib.admin.views.decorators import staff_member_required
+from django.utils import timezone
 from django.utils.decorators import method_decorator
 from django.views.decorators.cache import never_cache
 from django.views.generic import ListView, TemplateView
 
+from config.constants import PROJECT_NAME
 from panel import selectors
 
 
@@ -26,6 +28,11 @@ class PanelAccessMixin:
     """Gate every panel page to active staff, reusing the Django admin login
     (same session, no second credential system). never_cache keeps user data
     out of shared/browser caches after logout."""
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context.update(project_name=PROJECT_NAME, today=timezone.localdate())
+        return context
 
     @method_decorator([staff_member_required, never_cache])
     def dispatch(self, request, *args, **kwargs):

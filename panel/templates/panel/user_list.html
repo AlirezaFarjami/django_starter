@@ -2,39 +2,22 @@
 {% load jalali %}
 
 {% block title %}کاربران{% endblock %}
-{% block page_header %}{% endblock %}
+{% block page_title %}کاربران{% endblock %}
 
 {% block content %}
-<div class="card mb-3">
-  <div class="card-body">
-    <form method="get" action="{% url 'panel:user-list' %}" class="row g-2 align-items-center">
-      <div class="col-12 col-md">
-        <div class="input-icon">
-          <span class="input-icon-addon">
-            <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg>
-          </span>
-          <input type="search" name="q" value="{{ current_query }}" class="form-control"
-                 placeholder="جستجوی ایمیل، شماره تلفن یا شناسه…" aria-label="جستجو">
-        </div>
-      </div>
-      <div class="col-auto">
-        <button type="submit" class="btn btn-primary">جستجو</button>
-      </div>
-      {% if current_query %}
-      <div class="col-auto">
-        <a href="{% url 'panel:user-list' %}" class="btn btn-outline-secondary">پاک‌کردن</a>
-      </div>
-      {% endif %}
-    </form>
+{% if current_query %}
+  <div class="mb-3 wrap-anywhere">
+    {{ page_obj.paginator.count }} نتیجه برای «<bdi>{{ current_query }}</bdi>»
+    <a href="{% url 'panel:user-list' %}" class="ms-2">پاک کردن جستجو</a>
   </div>
-</div>
+{% endif %}
 
 <div class="card">
   <div class="table-responsive">
     <table class="table table-vcenter card-table table-stack">
       <thead>
         <tr>
-          <th>شناسه</th>
+          <th>کاربر</th>
           <th>ایمیل</th>
           <th>تلفن</th>
           <th>روش‌های ورود</th>
@@ -45,8 +28,8 @@
       <tbody>
         {% for user in users %}
         <tr>
-          <td class="ltr font-monospace text-nowrap stack-bare">
-            <a href="{% url 'panel:user-detail' user.pk %}">{{ user.pk }}</a>
+          <td class="stack-bare wrap-anywhere">
+            {% include "panel/includes/user_link.html" %}
           </td>
           <td>{{ user.email|default:"—" }}</td>
           <td class="ltr font-monospace">{{ user.phone|default:"—" }}</td>

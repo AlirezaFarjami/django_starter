@@ -1,0 +1,3 @@
+<a href="{% url 'panel:user-detail' user.pk %}" title="{{ user.pk }}">
+  <bdi>{% if user.get_full_name %}{{ user.get_full_name }}{% elif user.username != user.pk|stringformat:"s" %}{{ user.username }}{% else %}{{ user.pk|truncatechars:13 }}{% endif %}</bdi>
+</a>

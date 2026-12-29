@@ -2,42 +2,42 @@
 {% load jalali panel_labels %}
 
 {% block title %}داشبورد{% endblock %}
-{% block page_header %}{% endblock %}
+{% block page_title %}نمای کلی{% endblock %}
 
 {% block content %}
 <div class="row row-deck row-cards">
-  <div class="col-6 col-lg-3">
-    <div class="card card-sm">
+  <div class="col-6 col-xl-3">
+    <div class="card metric">
       <div class="card-body">
-        <div class="subheader">کاربران</div>
-        <div class="h1 mb-1">{{ stats.users_total }}</div>
-        <div class="text-secondary">{{ stats.users_joined_last_7d }} عضویت در ۷ روز اخیر</div>
+        <div class="metric-label">کاربران {% include "panel/includes/icon.html" with name="users" only %}</div>
+        <div class="metric-value">{{ stats.users_total }}</div>
+        <div class="text-secondary">{{ stats.users_joined_last_7d }} عضو جدید در ۷ روز اخیر</div>
       </div>
     </div>
   </div>
-  <div class="col-6 col-lg-3">
-    <div class="card card-sm">
+  <div class="col-6 col-xl-3">
+    <div class="card metric">
       <div class="card-body">
-        <div class="subheader">کاربران فعال</div>
-        <div class="h1 mb-1">{{ stats.users_active }}</div>
+        <div class="metric-label">کاربران فعال {% include "panel/includes/icon.html" with name="active" only %}</div>
+        <div class="metric-value">{{ stats.users_active }}</div>
         <div class="text-secondary">{{ stats.users_staff }} کارمند</div>
       </div>
     </div>
   </div>
-  <div class="col-6 col-lg-3">
-    <div class="card card-sm">
+  <div class="col-6 col-xl-3">
+    <div class="card metric">
       <div class="card-body">
-        <div class="subheader">ورود با Google</div>
-        <div class="h1 mb-1">{{ stats.users_with_google }}</div>
+        <div class="metric-label">ورود با Google {% include "panel/includes/icon.html" with name="key" only %}</div>
+        <div class="metric-value">{{ stats.users_with_google }}</div>
         <div class="text-secondary">حساب متصل‌شده</div>
       </div>
     </div>
   </div>
-  <div class="col-6 col-lg-3">
-    <div class="card card-sm">
+  <div class="col-6 col-xl-3">
+    <div class="card metric">
       <div class="card-body">
-        <div class="subheader">هشدارهای امنیتی</div>
-        <div class="h1 mb-1">{{ stats.alerts_total }}</div>
+        <div class="metric-label">هشدارهای امنیتی {% include "panel/includes/icon.html" with name="alert" only %}</div>
+        <div class="metric-value">{{ stats.alerts_total }}</div>
         <div class="text-secondary">{{ stats.alerts_last_7d }} مورد در ۷ روز اخیر</div>
       </div>
     </div>
@@ -46,9 +46,9 @@
   <div class="col-12">
     <div class="card">
       <div class="card-header">
-        <h3 class="card-title">هشدارهای امنیتی اخیر</h3>
+        <h2 class="card-title">هشدارهای امنیتی اخیر</h2>
         <div class="card-actions">
-          <a href="{% url 'panel:alert-list' %}" class="btn btn-sm btn-outline-secondary">همه</a>
+          <a href="{% url 'panel:alert-list' %}" class="panel-more">مشاهده همه</a>
         </div>
       </div>
       <div class="table-responsive">
@@ -59,7 +59,7 @@
           <tbody>
             {% for alert in recent_alerts %}
             <tr>
-              <td class="text-nowrap text-secondary">{{ alert.created_at|jalali }}</td>
+              <td class="ltr text-nowrap text-secondary">{{ alert.created_at|jalali }}</td>
               <td><span class="badge bg-red-lt">{{ alert.type|security_alert_fa }}</span></td>
               <td class="ltr font-monospace wrap-anywhere">{{ alert.identifier }}</td>
               <td class="ltr font-monospace text-nowrap">{{ alert.ip_address|default:"—" }}</td>
@@ -82,25 +82,25 @@
   <div class="col-12">
     <div class="card">
       <div class="card-header">
-        <h3 class="card-title">کاربران اخیر</h3>
+        <h2 class="card-title">کاربران اخیر</h2>
         <div class="card-actions">
-          <a href="{% url 'panel:user-list' %}" class="btn btn-sm btn-outline-secondary">همه</a>
+          <a href="{% url 'panel:user-list' %}" class="panel-more">مشاهده همه</a>
         </div>
       </div>
       <div class="table-responsive">
         <table class="table table-vcenter card-table table-stack">
           <thead>
-            <tr><th>شناسه</th><th>ایمیل</th><th>تلفن</th><th>تاریخ عضویت</th></tr>
+            <tr><th>کاربر</th><th>ایمیل</th><th>تلفن</th><th>تاریخ عضویت</th></tr>
           </thead>
           <tbody>
             {% for user in recent_users %}
             <tr>
-              <td class="ltr font-monospace text-nowrap stack-bare">
-                <a href="{% url 'panel:user-detail' user.pk %}">{{ user.pk }}</a>
+              <td class="stack-bare wrap-anywhere">
+                {% include "panel/includes/user_link.html" %}
               </td>
               <td>{{ user.email|default:"—" }}</td>
               <td class="ltr font-monospace">{{ user.phone|default:"—" }}</td>
-              <td class="text-nowrap text-secondary">{{ user.date_joined|jalali }}</td>
+              <td class="ltr text-nowrap text-secondary">{{ user.date_joined|jalali }}</td>
             </tr>
             {% empty %}
             <tr>

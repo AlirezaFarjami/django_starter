@@ -2,15 +2,12 @@
 {% load jalali panel_labels %}
 
 {% block title %}هشدارهای امنیتی{% endblock %}
-{% block page_header %}{% endblock %}
+{% block page_title %}هشدارهای امنیتی{% endblock %}
 
 {% block content %}
 <div class="card">
   <div class="card-header">
-    <h3 class="card-title">هشدارهای امنیتی</h3>
-    <div class="card-subtitle">
-      هر ردیف یک قفل‌شدن است: پس از چند تلاش ناموفق پیاپی، آن شناسه برای مدتی قفل می‌شود.
-    </div>
+    <p class="m-0 text-secondary">هر ردیف نشان می‌دهد چه زمانی ورود با یک شناسه پس از چند تلاش ناموفق، موقتاً قفل شده است.</p>
   </div>
   <div class="table-responsive">
     <table class="table table-vcenter card-table table-stack">
@@ -25,7 +22,7 @@
       <tbody>
         {% for alert in alerts %}
         <tr>
-          <td class="text-nowrap text-secondary">{{ alert.created_at|jalali }}</td>
+          <td class="ltr text-nowrap text-secondary">{{ alert.created_at|jalali }}</td>
           <td><span class="badge bg-red-lt">{{ alert.type|security_alert_fa }}</span></td>
           <td class="ltr font-monospace wrap-anywhere">{{ alert.identifier }}</td>
           <td class="ltr font-monospace text-nowrap">{{ alert.ip_address|default:"—" }}</td>
