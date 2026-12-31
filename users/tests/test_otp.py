@@ -1,3 +1,4 @@
+import re
 from unittest.mock import patch
 
 import pytest
@@ -14,6 +15,42 @@ from users.services.otp_service import OTPService
 class TestOTPService:
     otp_send_route = "/api/v1/auth/otp/send/"
     otp_verify_route = "/api/v1/auth/otp/verify/"
+
+    def test_email_login__when_using_code_from_email__then_can_read_profile(
+        self, api_client, mailoutbox
+    ):
+        email = "demo@example.com"
+        sent = api_client.post(
+            self.otp_send_route, {"identifier": email}, format="json"
+        )
+        assert sent.status_code == status.HTTP_200_OK
+        assert len(mailoutbox) == 1
+        assert mailoutbox[0].to == [email]
+        code = re.search(r"^\s*([0-9]{6})\s*$", mailoutbox[0].body, re.MULTILINE)
+        assert code
+
+        login = api_client.post(
+            self.otp_verify_route,
+            {"identifier": email, "otp": code.group(1)},
+            format="json",
+        )
+        assert login.status_code == status.HTTP_200_OK
+
+        profile = api_client.get("/api/v1/auth/me/")
+        assert profile.status_code == status.HTTP_200_OK
+        assert profile.data["email"] == email
+
+    @pytest.mark.parametrize("identifier", ["demo@example.com", "+989123456789"])
+    def test_send_otp__when_debug_off__then_code_stays_out_of_stdout(
+        self, identifier, settings, capsys
+    ):
+        settings.DEBUG = False
+        with patch("users.services.otp_sender.SMSService.send_otp_message"):
+            OTPService.send_otp(Identifier.from_text(identifier))
+
+        code = cache.get(f"otp:{identifier}")
+        assert code
+        assert code not in capsys.readouterr().out
 
     def _store_test_otp(self, identifier_text: str, otp: str = "12345"):
         identifier = Identifier.from_text(identifier_text)

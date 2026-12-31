@@ -26,7 +26,7 @@ class EmailService:
             email_message.content_subtype = "html"
 
         try:
-            email_message.send(fail_silently=True)
+            email_message.send()
             logger.info(
                 f"Email sent successfully to {recpient_email_address} "
                 f"with subject: {context.get('subject', 'Notification')}"

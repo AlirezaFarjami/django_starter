@@ -4,7 +4,7 @@ Guidance for Claude Code when working in this repository.
 
 ## Project
 
-**Django Starter** — a base Django REST Framework project to start new backends from: passwordless OTP auth (email/SMS), Google Sign-In, password login, and cookie-based JWT. Uses Redis for OTP storage/blacklisting, PostgreSQL in production (SQLite in dev), UUIDv7 primary keys, and URL-path API versioning (`/api/v1/`). It ships auth, a staff panel and the infrastructure only — domain apps are added per project.
+**Django Starter** provides passwordless OTP auth (email/SMS), Google Sign-In, password login, and cookie-based JWT. Production uses Redis for OTP storage and sessions, and PostgreSQL for application data and the token blacklist. Models use UUIDv7 primary keys and API routes use URL-path versioning (`/api/v1/`). It ships auth, a staff panel and the infrastructure only — domain apps are added per project.
 
 Python 3.14, Django 6.1, DRF 3.18. Dependencies are managed with **uv** (`pyproject.toml` + `uv.lock`); `requirements.txt` is a generated export, never hand-edit it.
 
@@ -13,6 +13,7 @@ Python 3.14, Django 6.1, DRF 3.18. Dependencies are managed with **uv** (`pyproj
 Use the `makefile` targets (all wrap `uv run`):
 
 ```bash
+make dev              # Local setup, SQLite migrations and server. No .env required.
 make run              # Dev server (config.settings.dev)
 make migrate          # Apply migrations
 make makemigrations   # Generate migrations
@@ -24,8 +25,8 @@ Other:
 
 ```bash
 uv sync                          # Install deps (add --no-dev for prod)
-uv run pytest                    # Run the test suite
-uv run pytest users/tests/test_otp.py::<name>   # Single test
+uv run python -m pytest          # Run the test suite
+uv run python -m pytest users/tests/test_otp.py -k email_login  # First login
 uv run mypy .                    # Type check
 ```
 
@@ -35,7 +36,7 @@ uv run mypy .                    # Type check
 
 ### Settings split (`config/settings/`)
 - `common.py` — shared settings (incl. `SIMPLE_JWT`)
-- `dev.py` — SQLite, console email backend, long-lived dev tokens. **This is the default** (`manage.py`, `wsgi.py`, `asgi.py` all default to `config.settings.dev`).
+- `dev.py` — SQLite, in-memory cache, console email backend. **This is the default** (`manage.py`, `wsgi.py`, `asgi.py` all default to `config.settings.dev`).
 - `prod.py` — Postgres + Redis, HTTPS/HSTS headers, fail-loud env validation. Set `DJANGO_SETTINGS_MODULE=config.settings.prod`.
 - `config/constants.py` — **all** env-var loading lives here; read config from `constants`, not scattered `os.environ` calls. `PROJECT_NAME` (env-driven) names the admin, the OpenAPI schema and the email subjects.
 

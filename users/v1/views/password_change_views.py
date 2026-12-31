@@ -51,7 +51,7 @@ class PasswordChangeRequestOTPView(GenericAPIView):
         description="OTP-gated flow; covers both *set first password* and "
         "*forgot password* (no old password needed, but user must be logged "
         "in). Sends OTP to the user's own `channel` (`email` | `phone`); that "
-        "channel must be set on the account. OTP valid ~10 min.",
+        f"channel must be set on the account. OTP valid for {OTP_TTL_SECONDS} seconds.",
         responses={
             200: message_response("OTP sent."),
             400: error_response("User has no email/phone set, or OTP already sent."),

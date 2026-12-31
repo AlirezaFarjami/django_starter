@@ -1,8 +1,7 @@
 # Auth API Endpoints
 
 **Version:** v1  
-**Base URL:** `/api/v1/auth/`  
-**Last Updated:** February 2026
+**Base URL:** `/api/v1/auth/`
 
 ---
 
@@ -50,8 +49,8 @@ The Auth API provides login, registration, password management, and account endp
 
 ```
 1. POST /api/v1/auth/otp/send/     { "identifier": "email@example.com" | "+989123456789" }
-2. User receives OTP via email or SMS
-3. POST /api/v1/auth/otp/verify/   { "identifier": "...", "otp": "12345" }
+2. User receives a six-digit OTP via email or SMS (local email appears in the server terminal)
+3. POST /api/v1/auth/otp/verify/   { "identifier": "...", "otp": "123456" }
 4. If new user → account is created automatically
 5. Response sets access_token + refresh_token cookies
 ```
@@ -77,7 +76,7 @@ The Auth API provides login, registration, password management, and account endp
 ```
 1. POST /api/v1/auth/password-change/request-otp/  { "channel": "email" | "phone" }
 2. User receives OTP
-3. POST /api/v1/auth/password-change/verify-otp/   { "otp": "12345" }
+3. POST /api/v1/auth/password-change/verify-otp/   { "otp": "123456" }
 4. Response sets forgot_password_token cookie
 5. POST /api/v1/auth/password-change/complete/     { "new_password": "..." }
 6. Password updated, cookies refreshed
@@ -129,13 +128,13 @@ or
 
 **Endpoint:** `POST /api/v1/auth/otp/verify/`  
 **Auth:** None  
-**Throttle:** 30/min per IP; 5 wrong codes in a row lock the identifier for 10 min
+For anonymous callers the limit is 120 requests per minute per IP. Five wrong codes in a row lock the identifier for 10 minutes.
 
 **Request:**
 ```json
 {
   "identifier": "user@example.com",
-  "otp": "12345"
+  "otp": "123456"
 }
 ```
 
@@ -153,7 +152,7 @@ Sets `access_token` and `refresh_token` cookies. Creates a new user if none exis
 
 **Endpoint:** `POST /api/v1/auth/login/`  
 **Auth:** None  
-**Throttle:** 30/min per IP; 5 wrong passwords in a row lock the identifier for 10 min
+For anonymous callers the limit is 120 requests per minute per IP. Five wrong passwords in a row lock the identifier for 10 minutes.
 
 **Request:**
 ```json
@@ -179,7 +178,7 @@ Sets `access_token` and `refresh_token` cookies.
 
 **Endpoint:** `POST /api/v1/auth/google/`  
 **Auth:** None  
-**Throttle:** 30/min per IP
+For anonymous callers the limit is 120 requests per minute per IP.
 
 **Request:**
 ```json
@@ -255,11 +254,18 @@ Sets the new `access_token` in an HTTP-only cookie (and, if refresh rotation is 
   "id": "01937d3f-8a2b-7c41-9f00-2b1c8e5a4d10",
   "username": "01937d3f-8a2b-7c41-9f00-2b1c8e5a4d10",
   "email": "user@example.com",
-  "phone": "+989123456789",
-  "first_name": "",
-  "last_name": "",
-  ...
+  "phone": null
 }
+```
+
+---
+
+#### Change Username
+
+Send `PATCH /api/v1/auth/me/` while logged in. The response contains the updated profile in the same format as `GET /api/v1/auth/me/`. Email and phone changes go through [Upsert Identifier](#upsert-identifier).
+
+```json
+{"username": "demo"}
 ```
 
 ---
@@ -300,7 +306,7 @@ OTP is sent to the user's email or phone. User must have that channel set.
 **Request:**
 ```json
 {
-  "otp": "12345"
+  "otp": "123456"
 }
 ```
 
@@ -372,23 +378,23 @@ Updates password, clears `forgot_password_token`, refreshes `access_token` and `
 **Endpoint:** `POST /api/v1/auth/upsert-identifier/`  
 **Auth:** Required
 
-Add or change the user's email or phone. Sends OTP to the new identifier and notifies the user via the other channel (if available).
+First request a code for the new email or phone through `POST /api/v1/auth/otp/send/`. Submit the same identifier and its code here to update the account.
 
 **Request:**
 ```json
 {
   "identifier": "newemail@example.com",
-  "otp": "12345"
+  "otp": "123456"
 }
 ```
 
 **Response:** `200 OK`
 ```json
 {
-  "id": "...",
+  "id": "01937d3f-8a2b-7c41-9f00-2b1c8e5a4d10",
+  "username": "demo",
   "email": "newemail@example.com",
-  "phone": "+989123456789",
-  ...
+  "phone": "+989123456789"
 }
 ```
 

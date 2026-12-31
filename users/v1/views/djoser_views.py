@@ -23,16 +23,31 @@ logger = logging.getLogger(__name__)
 
 
 @extend_schema_view(
-    me=extend_schema(
-        operation_id="auth_me",
-        summary="Current user",
-        description="Profile of the logged-in user. Use to hydrate the session "
-        "after login / on app start.",
-        responses={
-            200: CustomUserSerializer,
-            401: error_response("Not authenticated."),
-        },
-    ),
+    me=[
+        extend_schema(
+            methods=["GET"],
+            operation_id="auth_me",
+            summary="Read your profile",
+            description="Return the current user's profile using the login cookie.",
+            responses={
+                200: CustomUserSerializer,
+                401: error_response("Not authenticated."),
+            },
+        ),
+        extend_schema(
+            methods=["PATCH"],
+            # Preserve the operation ID previously generated for API clients.
+            operation_id="auth_me_2",
+            summary="Change your username",
+            description="Only username is editable here. Invalid values return "
+            "field errors under `username`. To change an email or phone number, "
+            "verify the new identifier through upsert-identifier/.",
+            responses={
+                200: CustomUserSerializer,
+                401: error_response("Not authenticated."),
+            },
+        ),
+    ],
     upsert_identifier=extend_schema(
         operation_id="auth_upsert_identifier",
         summary="Add / change email or phone",

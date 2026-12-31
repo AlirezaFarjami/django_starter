@@ -1,35 +1,83 @@
 # Django Starter
 
-A production-ready Django REST Framework starter with OTP + Google authentication, cookie-based JWT, Redis, PostgreSQL, API versioning, and rate throttling. Clone it, rename it, and add your domain apps.
+[راهنمای فارسی](README.fa.md) · [Quick start](#quick-start) · [First feature](#build-your-first-feature)
+
+<a id="software-engineering-consulting"></a>
+<img src="docs/images/alireza-farjami.png" alt="Alireza Farjami" width="140" align="right">
+
+**I hope this starter gives you a solid foundation for the cool things you build!**
+
+I’m **Alireza Farjami**. I have over 4 years of experience building and maintaining software in production.
+
+For software engineering and development consulting, message me on Instagram at [AlirezaBuilds](https://www.instagram.com/alirezabuilds/) or on Telegram at [@Alireza_Farjamii](https://t.me/Alireza_Farjamii).
+
+Each **50-minute online session** costs **US$7**, converted at the day’s exchange rate.
+
+---
+
+Start a Django REST Framework backend with email or SMS login, Google Sign-In, cookie-based JWT, and a Persian staff panel. The project includes Django templates for staff and email. You supply the product UI and domain apps.
 
 ## Quick Start
 
+From the repository root, run this with [uv](https://docs.astral.sh/uv/) and Make installed.
+
 ```bash
-# Install dependencies
-uv sync
-
-# Setup environment
-cp .env.example .env  # Fill in the required values
-
-# Run migrations
-make migrate
-
-# Start dev server
-make run
+make dev
 ```
+
+This installs the locked dependencies for Python 3.14, applies SQLite migrations, and starts Django. Local development uses an in-memory cache and prints email to the terminal. You can leave `.env` out and start without Docker, Redis, or provider accounts.
+
+Open [the health check](http://127.0.0.1:8000/api/v1/health/) and look for `"status": "healthy"`. The root URL `/` has no view.
+
+<details>
+<summary>Run with uv alone</summary>
+
+```bash
+uv run --locked python manage.py migrate --noinput --settings=config.settings.dev
+uv run --locked python manage.py runserver --settings=config.settings.dev
+```
+
+</details>
+
+### Try your first login
+
+Open [Swagger UI](http://127.0.0.1:8000/api/docs/) and use **Try it out** → **Execute** for each request in the same browser.
+
+1. Send `POST /api/v1/auth/otp/send/` with `{"identifier":"demo@example.com"}`.
+2. In the server terminal, find the six-digit code on its own line in the email. Within two minutes, send `POST /api/v1/auth/otp/verify/` with `{"identifier":"demo@example.com","otp":"123456"}`. Replace `123456` with your code, keeping the quotes.
+3. Run `GET /api/v1/auth/me/`. You should see `demo@example.com`. The first login creates the user and the browser sends the login cookies automatically.
+
+For staff access, run `uv run python manage.py createsuperuser` in a second terminal. Sign in at [Django admin](http://127.0.0.1:8000/admin/) and open [the staff panel](http://127.0.0.1:8000/panel/).
+
+## Build your first feature
+
+To rename the project, copy [`.env.example`](.env.example) to `.env` if needed, set `PROJECT_NAME`, and restart the server. This sets the admin header, API title, and email subjects.
+
+### A page with Django templates
+
+Create `templates/home.html` with `<h1>My first page</h1>`. In [config/urls.py](config/urls.py), import `TemplateView` alongside the other imports and append a route after the existing `urlpatterns` list. Open [the root URL](http://127.0.0.1:8000/) to see the page.
+
+```python
+from django.views.generic import TemplateView
+
+urlpatterns.append(
+    path("", TemplateView.as_view(template_name="home.html"), name="home")
+)
+```
+
+### A new API resource
+
+1. Create a domain app with `uv run python manage.py startapp notes`. Add `notes` to `INSTALLED_APPS` in [common.py](config/settings/common.py) and to `testpaths` in [pytest.ini](pytest.ini).
+2. Put the app's routes in `notes/v1/urls.py` and include them in [core/v1/urls.py](core/v1/urls.py) under `notes/`. Follow the [project conventions](CLAUDE.md) for models, services, selectors, and tests.
+3. After adding models, run `make makemigrations`, `make migrate`, and `uv run python -m pytest`.
+
+If you're using a coding assistant, you can give it this task from a fresh checkout.
+
+> Read CLAUDE.md and inspect the existing v1 routes. Create a notes app with GET and POST at /api/v1/notes/. Each note has a title, body, and owner. Require login, set the owner from the request, and only return the current user's notes. Reuse the existing authentication. Register the app, routes, and test directory. Generate the migration and run tests covering anonymous requests, creation, and isolation between two users.
 
 ## Environment Variables
 
-All variables are documented in `.env.example`. The required ones to get started:
-
-```env
-DJANGO_SECRET_KEY=<long-random-value>
-JWT_SECRET_KEY=<another-long-random-value>
-```
-
-`PROJECT_NAME` sets the admin header, the OpenAPI title and the email subjects — set it once per project.
-
-For production, also set `DATABASE_URL`, `REDIS_URL`, `ALLOWED_HOSTS`, `CORS_ALLOWED_ORIGINS`, and the email/SMS/Google vars.
+See [`.env.example`](.env.example) for the full list. SMS delivery needs SMS.ir credentials and template IDs. Google Sign-In needs `GOOGLE_CLIENT_ID`. Development email always goes to the console. Configure SMTP for production email.
 
 ## Features
 
@@ -44,7 +92,7 @@ For production, also set `DATABASE_URL`, `REDIS_URL`, `ALLOWED_HOSTS`, `CORS_ALL
 - **Lockout + security alerts** — identifier-keyed brute-force lockout, each lockout stored for staff to read
 - **CORS** configured for frontend integration
 - **Rate throttling** — per-scope DRF throttles plus a global daily OTP cap
-- **Redis cache** — used for OTP storage, sessions, and token blacklisting in production
+- **Redis cache** — stores OTPs, sessions, and throttle counters in production. The JWT blacklist uses the database.
 - **Staff panel** — read-only Tabler dashboard at `/panel/` over accounts and lockouts
 - **Docker** — Postgres + Redis compose setup
 - **Type checking** — mypy + pyright
@@ -54,11 +102,13 @@ For production, also set `DATABASE_URL`, `REDIS_URL`, `ALLOWED_HOSTS`, `CORS_ALL
 ## Commands
 
 ```bash
+make dev              # Apply local migrations and start the dev server
 make run              # Start dev server
 make migrate          # Apply migrations
 make makemigrations   # Generate new migrations
 make pre-commit       # Format & lint (ruff)
 make requirements     # Regenerate requirements.txt from uv.lock
+uv run python -m pytest  # Run the test suite
 ```
 
 ## Project Structure
@@ -67,7 +117,7 @@ make requirements     # Regenerate requirements.txt from uv.lock
 config/              # Django settings (common / dev / prod split)
   settings/
     common.py        # Shared settings
-    dev.py           # SQLite + console email + long-lived dev tokens
+    dev.py           # SQLite + in-memory cache + console email
     prod.py          # Postgres + Redis + HTTPS/HSTS headers + fail-loud validation
   constants.py       # All env-var loading in one place
 core/                # Shared utilities
@@ -84,7 +134,7 @@ users/               # User app — all authentication logic
   types.py           # AuthenticatedUser protocol for type hints
   exceptions/        # DRF APIExceptions (OTP, JWT, identifier, SMS, security)
   services/
-    otp_service.py   # Generate, store, verify OTPs (Redis cache)
+    otp_service.py   # Generate, store, verify OTPs (Django cache)
     otp_sender.py    # OTPSender → EmailSender / SMSSender
     identifier_service.py  # Identifier routing (email vs +98 phone)
     jwt_service.py   # Cookie helpers + password-change temp tokens
@@ -108,8 +158,6 @@ users/               # User app — all authentication logic
   tests/             # pytest suite
 panel/               # Staff-only monitoring panel (Django templates)
 ```
-
-Add a domain app next to `users/` and follow the same layout: `models.py`, `services/`, `selectors.py`, `v1/`, `tests/`. Register its routes in `core/v1/urls.py`.
 
 ## Monitoring Panel
 
@@ -145,25 +193,28 @@ All auth endpoints live under `/api/v1/auth/`. See [docs/auth-api-endpoints.md](
 | `google/` | POST | — | Google Sign-In |
 | `logout/` | POST | — | Clear all auth cookies |
 | `refresh/` | POST | — | Rotate access/refresh tokens |
-| `me/` | GET | ✓ | Current user profile |
+| `me/` | GET, PATCH | ✓ | Read the current profile or change the username |
 | `password-change/request-otp/` | POST | ✓ | Request OTP for password change |
 | `password-change/verify-otp/` | POST | ✓ | Verify OTP, set temp token cookie |
 | `password-change/complete/` | POST | ✓ + temp token | Set new password |
 | `password-change/with-old-password/` | POST | ✓ | Change password with old password |
 | `upsert-identifier/` | POST | ✓ | Add or change email/phone (OTP-verified) |
-| `health/` | GET | — | Health check |
-| `admin/` | — | — | Django admin |
 
 ## Production Setup
 
-1. Set all required env vars (see `.env.example`)
-2. Point `DJANGO_SETTINGS_MODULE` to `config.settings.prod`
-3. Set `DATABASE_URL` (Postgres) and `REDIS_URL`
-4. Run `uv sync --no-dev && python manage.py migrate`
+Set independent random values for `DJANGO_SECRET_KEY` and `JWT_SECRET_KEY`, configure `ALLOWED_HOSTS` and `CORS_ALLOWED_ORIGINS`, and fill in credentials for the providers you use. See the [deployment guides](docs/infrastructure/README.md).
 
-Or use Docker:
+For Docker Compose, create `.env` from [`.env.example`](.env.example) and set `POSTGRES_PASSWORD` and `REDIS_PASSWORD` alongside the settings above. Compose supplies the connection URLs and runs migrations and static file collection on startup.
 
 ```bash
-cp .env.example .env  # Fill in secrets
 docker compose up
+```
+
+For a deployment outside Compose, set `DATABASE_URL` (PostgreSQL) and `REDIS_URL`. Set `DJANGO_SETTINGS_MODULE=config.settings.prod` in the process environment for both management commands and the application server.
+
+```bash
+mkdir -p logs
+uv sync --locked --no-dev
+uv run --no-dev python manage.py migrate
+uv run --no-dev python manage.py collectstatic --noinput
 ```

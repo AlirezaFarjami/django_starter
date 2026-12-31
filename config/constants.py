@@ -16,6 +16,11 @@ def _csv(name: str, default: str = EMPTY_STRING) -> list[str]:
     return [item.strip() for item in getenv(name, default).split(",") if item.strip()]
 
 
+def _optional_int(name: str) -> int:
+    """Treat blank values in .env.example like unset variables."""
+    return int(getenv(name) or 0)
+
+
 PROJECT_NAME = getenv("PROJECT_NAME", "Django Starter")
 
 DJANGO_SECRET_KEY = getenv("DJANGO_SECRET_KEY", EMPTY_STRING)
@@ -31,9 +36,9 @@ CORS_ALLOWED_ORIGINS = _csv(
 )
 
 # Backing services. Both accept a single connection URL.
-REDIS_URL = getenv("REDIS_URL", None)
+REDIS_URL = getenv("REDIS_URL") or None
 USE_REDIS = REDIS_URL is not None
-DATABASE_URL = getenv("DATABASE_URL", None)
+DATABASE_URL = getenv("DATABASE_URL") or None
 USE_PSQL = DATABASE_URL is not None
 
 # File Upload Settings
@@ -43,12 +48,16 @@ FILE_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024  # 10 MB
 DJANGO_LOG_LEVEL = getenv("DJANGO_LOG_LEVEL", "INFO")
 
 MAIL_HOST = getenv("MAIL_HOST", None)
-MAIL_PORT = int(getenv("MAIL_PORT", 0))
+MAIL_PORT = _optional_int("MAIL_PORT")
 MAIL_USER = getenv("MAIL_USER", None)
 MAIL_PASSWORD = getenv("MAIL_PASSWORD", None)
 MAIL_FROM_NAME = getenv("MAIL_FROM_NAME", None)
 MAIL_FROM_ADDRESS = getenv("MAIL_FROM_ADDRESS", None)
-MAIL_FROM = f"{MAIL_FROM_NAME} <{MAIL_FROM_ADDRESS}>"
+MAIL_FROM = (
+    f"{MAIL_FROM_NAME} <{MAIL_FROM_ADDRESS}>"
+    if MAIL_FROM_NAME and MAIL_FROM_ADDRESS
+    else MAIL_FROM_ADDRESS
+)
 
 
 EMAIL_REGEX = r"^((?!\.)[\w\-_.]*[^.])(@\w+)(\.\w+(\.\w+)?[^.\W])$"
@@ -69,9 +78,9 @@ LOCKOUT_SECONDS = 10 * 60
 SMS_IR_API_KEY = getenv("SMS_IR_API_KEY", EMPTY_STRING)
 SMS_IR_VERIFY_URL = "https://api.sms.ir/v1/send/verify"
 # Template ids belong to the SMS.ir account in use — set them per project.
-SMS_IR_OTP_TEMPLATE_ID = int(getenv("SMS_IR_OTP_TEMPLATE_ID", "0"))
-SMS_IR_IDENTIFIER_CHANGED_TEMPLATE_ID = int(
-    getenv("SMS_IR_IDENTIFIER_CHANGED_TEMPLATE_ID", "0")
+SMS_IR_OTP_TEMPLATE_ID = _optional_int("SMS_IR_OTP_TEMPLATE_ID")
+SMS_IR_IDENTIFIER_CHANGED_TEMPLATE_ID = _optional_int(
+    "SMS_IR_IDENTIFIER_CHANGED_TEMPLATE_ID"
 )
 SMS_IR_HEADERS = {
     "Content-Type": "application/json",
