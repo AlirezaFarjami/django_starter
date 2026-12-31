@@ -57,6 +57,7 @@ class PasswordChangeRequestOTPView(GenericAPIView):
             400: error_response("User has no email/phone set, or OTP already sent."),
             401: error_response("Not authenticated."),
             429: error_response("Throttled."),
+            503: error_response("SMS delivery unavailable."),
         },
     )
     def post(self, request: Request):

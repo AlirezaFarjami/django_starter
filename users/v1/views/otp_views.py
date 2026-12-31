@@ -47,6 +47,7 @@ class SendOTPView(GenericAPIView):
                 "still valid (wait before retrying)."
             ),
             429: error_response("Throttled: per-IP rate, or global daily cap."),
+            503: error_response("SMS delivery unavailable."),
         },
     )
     def post(self, request: Request):

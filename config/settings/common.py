@@ -23,6 +23,7 @@ from config.constants import (
     FILE_UPLOAD_MAX_MEMORY_SIZE,
     DJANGO_LOG_LEVEL,
     PROJECT_NAME,
+    SMS_BACKEND as SMS_BACKEND,
 )
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.

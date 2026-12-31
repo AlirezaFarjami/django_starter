@@ -77,7 +77,7 @@ If you're using a coding assistant, you can give it this task from a fresh check
 
 ## Environment Variables
 
-See [`.env.example`](.env.example) for the full list. SMS delivery needs SMS.ir credentials and template IDs. Google Sign-In needs `GOOGLE_CLIENT_ID`. Development email always goes to the console. Configure SMTP for production email.
+See [`.env.example`](.env.example) for the full list. SMS is off by default. Set `SMS_BACKEND` to the import path of [your SMS delivery function](docs/sms.md). Google Sign-In needs `GOOGLE_CLIENT_ID`. Development email always goes to the console. Configure SMTP for production email.
 
 ## Features
 
@@ -140,7 +140,7 @@ users/               # User app — all authentication logic
     jwt_service.py   # Cookie helpers + password-change temp tokens
     google_auth_service.py # Google ID token verification
     email_service.py # HTML email via Django mail
-    sms_service.py   # SMS.ir OTP + notification messages
+    sms_service.py   # OTP and notification delivery via SMS_BACKEND
     security_service.py    # Brute-force lockout + SecurityAlert rows
     notifier.py      # Post-identifier-change notifications
     throttle_service.py    # OTPGlobalDailyThrottle

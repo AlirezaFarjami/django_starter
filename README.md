@@ -98,4 +98,6 @@ uv run python manage.py migrate
 uv run python -m pytest
 ```
 
-قبل از دیپلوی، [تنظیمات پروداکشن](README.en.md#production-setup) رو چک کنین. لاگین پیامکی به تنظیمات SMS.ir نیاز داره و لاگین با گوگل به `GOOGLE_CLIENT_ID`.
+قبل از دیپلوی، [تنظیمات پروداکشن](README.en.md#production-setup) رو چک کنین. برای لاگین با گوگل، `GOOGLE_CLIENT_ID` رو تنظیم کنین.
+
+برای پیامک، مسیر تابع ارسال سرویس دلخواهتون رو توی `SMS_BACKEND` بذارین. اگه خالی باشه، ارسال پیامک غیرفعاله و می‌تونین با ایمیل وارد بشین. [راهنمای اتصال سرویس پیامک](docs/sms.md)

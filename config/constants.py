@@ -74,19 +74,7 @@ PASSWORD_RESET_TOKEN_COOKIE_NAME = "forgot_password_token"
 MAX_FAILED_ATTEMPTS = 5
 LOCKOUT_SECONDS = 10 * 60
 
-# SMS.ir provider (OTP + identifier-changed notifications)
-SMS_IR_API_KEY = getenv("SMS_IR_API_KEY", EMPTY_STRING)
-SMS_IR_VERIFY_URL = "https://api.sms.ir/v1/send/verify"
-# Template ids belong to the SMS.ir account in use — set them per project.
-SMS_IR_OTP_TEMPLATE_ID = _optional_int("SMS_IR_OTP_TEMPLATE_ID")
-SMS_IR_IDENTIFIER_CHANGED_TEMPLATE_ID = _optional_int(
-    "SMS_IR_IDENTIFIER_CHANGED_TEMPLATE_ID"
-)
-SMS_IR_HEADERS = {
-    "Content-Type": "application/json",
-    "Accept": "text/plain",
-    "x-api-key": SMS_IR_API_KEY,
-}
+SMS_BACKEND = getenv("SMS_BACKEND", EMPTY_STRING).strip()
 
 # Google Sign-In
 GOOGLE_CLIENT_ID = getenv("GOOGLE_CLIENT_ID", EMPTY_STRING)

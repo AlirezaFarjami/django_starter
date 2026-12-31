@@ -98,6 +98,8 @@ The Auth API provides login, registration, password management, and account endp
 
 #### Send OTP
 
+If SMS is disabled or the backend fails, phone OTP requests return `503` with `{"detail":"SMS send failed"}`. This also applies to password-change OTP requests. See [SMS setup](sms.md).
+
 **Endpoint:** `POST /api/v1/auth/otp/send/`  
 **Auth:** None  
 **Throttle:** 60/min per IP, plus a global daily SMS cap (`otp_global`). One identifier gets at most one code per 2 min — a resend while a code is still live returns 400. Refuses while the identifier is locked out.
