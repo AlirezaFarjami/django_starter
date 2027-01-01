@@ -12,3 +12,4 @@ staticfiles
 .mypy_cache
 .ruff_cache
 docs
+prompts

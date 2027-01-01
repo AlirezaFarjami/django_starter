@@ -1,6 +1,6 @@
 # Django Starter
 
-[راهنمای فارسی](README.md) · [Quick start](#quick-start) · [First feature](#build-your-first-feature)
+[راهنمای فارسی](README.md) · [Quick start](#quick-start) · [First feature](#build-your-first-feature) · [Prompts](prompts/README.md#english)
 
 <a id="software-engineering-consulting"></a>
 <img src="docs/images/alireza-farjami.png" alt="Alireza Farjami" width="140" align="right">
@@ -71,7 +71,7 @@ urlpatterns.append(
 2. Put the app's routes in `notes/v1/urls.py` and include them in [core/v1/urls.py](core/v1/urls.py) under `notes/`. Follow the [project conventions](CLAUDE.md) for models, services, selectors, and tests.
 3. After adding models, run `make makemigrations`, `make migrate`, and `uv run python -m pytest`.
 
-If you're using a coding assistant, you can give it this task from a fresh checkout.
+Try this task in a fresh checkout. For larger changes, follow the [seven-step feature guide](prompts/development/large-feature.md#english) or browse the [coding prompts](prompts/README.md#english) for specific tasks.
 
 > Read CLAUDE.md and inspect the existing v1 routes. Create a notes app with GET and POST at /api/v1/notes/. Each note has a title, body, and owner. Require login, set the owner from the request, and only return the current user's notes. Reuse the existing authentication. Register the app, routes, and test directory. Generate the migration and run tests covering anonymous requests, creation, and isolation between two users.
 
