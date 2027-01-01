@@ -1,28 +1,21 @@
 # Review security controls
 
 ```text
-Scope: [app, feature, diff or whole repository]
+Scope: [app, feature, diff or repository]
 
-Perform a read-only defensive review of the local source. Read AGENTS.md,
-CLAUDE.md, relevant settings and tests. Use existing local static checks
-where suitable. Do not install packages, probe services, run exploits, edit
-code, change settings or commit. The only output file is security-report.md
-at the repository root. If it already exists, return the report in chat.
+Review local source, settings and tests. Use existing static checks only.
+Do not install packages, probe services, run exploits, edit code or commit.
 
-Start with the most sensitive workflows in scope. Trace what users can
-request, which server-side checks apply, and what data reaches storage,
-responses, templates and logs. Check ownership and role enforcement, including
-staff-only pages. Distinguish admin sessions from API cookies. Review relevant
-authentication, input handling, CORS, CSRF, secret handling, file processing
-and dependency configuration. Compare development and production settings.
+Trace sensitive requests through permissions, storage, responses and logs.
+Check ownership and staff access. Distinguish admin sessions from API cookies.
+Consider input handling, uploads, CORS, CSRF, secrets, dependencies and
+differences between development and production.
 
-Verify each concern against callers, middleware, framework behavior and tests.
-Separate confirmed control gaps from items requiring deployment evidence.
-Never copy credentials, tokens or personal data. Group repeated issues by
-root cause. Rank confirmed findings by severity. Give file and line references,
-conditions, impact, a defensive fix and a regression test recommendation.
+Verify concerns against callers, middleware and tests. Separate confirmed
+gaps from deployment questions. Rank findings by severity and group by cause.
+Include file and line, conditions, impact, fix and regression test. Omit
+credentials, tokens and personal data.
 
-Close with checks performed and coverage gaps. In chat summarize the counts,
-highest priority item, main limitation and report location. If you found
-nothing, state the scope and limits of the review.
+Write only security-report.md at the repo root. If it exists, report in chat
+instead. Summarize the top risk, checks performed and coverage limits.
 ```

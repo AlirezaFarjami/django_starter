@@ -1,37 +1,23 @@
-# پرامپت‌های توسعه با جنگو
+# Django Starter prompts
 
-از جدول پایین پرامپت مناسب رو انتخاب کنین. اگه دستیار کدنویسی‌تون به پروژه دسترسی داره، مسیر فایل و توضیح کار رو بهش بدین. مثلاً این پیام رو بفرستین.
+Give your coding assistant a file path and a task, or copy a prompt and replace the bracketed inputs.
 
-> طبق `prompts/maintenance/refactor.md` فایل `users/services/notifier.py` رو بررسی کن. می‌خوام انتخاب بین ایمیل و پیامک راحت‌تر خونده بشه. قبل از تغییر کد، پلنت رو فارسی بگو.
+> Use `prompts/maintenance/refactor.md` to simplify how `users/services/notifier.py` chooses between email and SMS. Preserve who receives each notification.
 
-برای کپی مستقیم، متن داخل کادر هر فایل رو بردارین و جای عبارت‌های داخل `[ ]` اطلاعات پروژه‌تون رو بذارین. پرامپت‌ها انگلیسی‌ان، ولی می‌تونین درخواستتون رو فارسی بنویسین.
+## Build a feature
 
-| می‌خوام… | پرامپت |
+| Feature | How to proceed |
 |---|---|
-| یه تغییر کوچیک رو توی یه چت انجام بدم | [فیچر کوچیک](development/small-feature.md) |
-| قبل از کدنویسی، نیازها و طراحی فیچر رو مشخص کنم | [طراحی فیچر](development/plan-feature.md) |
-| از روی پلن تأییدشده کد و تست بنویسم | [پیاده‌سازی فیچر](development/build-feature.md) |
-| یه فیچر بزرگ رو از بررسی نیازها تا قبل از مرج، مرحله‌به‌مرحله جلو ببرم | [۷ مرحله در ۲ چت](development/large-feature.md) |
-| برای کد فعلی تست بنویسم | [تست با pytest](testing/existing-feature.md) |
-| کد رو بدون تغییر رفتارش تمیز کنم | [ریفکتور مرحله‌به‌مرحله](maintenance/refactor.md) |
-| تغییرات رو به یه دستیار دیگه برای بررسی بدم | [گرفتن نظر دوم](review/second-opinion.md) |
-| دسترسی‌ها و تنظیمات امنیتی رو بررسی کنم | [بازبینی امنیتی](review/security-review.md) |
-| پکیج‌ها و ایمیج‌های داکر رو بررسی یا آپدیت کنم | [آپدیت وابستگی‌ها](maintenance/dependency-updates.md) |
-| یه مفهوم رو با مثال از همین پروژه یاد بگیرم | [آموزش قدم‌به‌قدم](learning/learn-a-concept.md) |
-| قبل از کامیت، تغییرات رو بفهمم و دسته‌بندی کنم | [مرور تغییرات](learning/commit-walkthrough.md) |
+| [Small](development/small-feature.md) | Make one focused change in a single chat. |
+| [Large](development/large-feature.md) | Plan in one chat, build in another. Choose [quick](development/large-feature.md#quick) or [step by step](development/large-feature.md#step-by-step). |
 
-## کدوم مسیر به کارم میاد؟
+## Work on existing code
 
-- **تغییر کوچیک** مثل نمایش پیام «نتیجه‌ای پیدا نشد» توی پنل رو با [یه پرامپت](development/small-feature.md) انجام بدین.
-- **فیچر جدید** مثل اپ یادداشت‌ها رو توی چت اول [طراحی کنین](development/plan-feature.md) و توی چت دوم [بسازین و تست کنین](development/build-feature.md).
-- **فیچر بزرگ** مثل اشتراک‌گذاری یادداشت با لینک قابل لغو رو با [راهنمای ۷ مرحله‌ای](development/large-feature.md) جلو ببرین. هر بار فقط کادر همون مرحله رو بفرستین. برای طراحی، `review` منتظر تأییدتون می‌مونه و `autonomous` پلن رو مستقیم می‌نویسه.
-
-## English
-
-Pass the file path and your task to a coding assistant with repository access, or copy the fenced prompt and fill in the brackets. Ask for the response in your preferred language.
-
-- **Build** · [Small change](development/small-feature.md) or [plan a feature](development/plan-feature.md) and [implement it in a new chat](development/build-feature.md) using the same slug.
-- **Large features** · [Seven steps in two chats](development/large-feature.md#english) with a choice of design mode and separate prompts for review, testing and integration.
-- **Improve code** · [Test existing behavior](testing/existing-feature.md) before [refactoring](maintenance/refactor.md).
-- **Review** · [Second opinion](review/second-opinion.md), [security controls](review/security-review.md), [dependency updates](maintenance/dependency-updates.md).
-- **Learn** · [Explore a concept](learning/learn-a-concept.md) or [walk through a diff before committing](learning/commit-walkthrough.md).
+| Task | Prompt |
+|---|---|
+| Capture behavior before changing code | [Test an existing feature](testing/existing-feature.md) |
+| Improve structure one change at a time | [Refactor](maintenance/refactor.md) |
+| Check versions, advisories and compatibility | [Update dependencies](maintenance/dependency-updates.md) |
+| Check access rules and sensitive data handling | [Security review](review/security-review.md) |
+| Trace a workflow through the code | [Learn a concept](learning/learn-a-concept.md) |
+| Understand a diff and plan commits | [Commit walkthrough](learning/commit-walkthrough.md) |

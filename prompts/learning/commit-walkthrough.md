@@ -1,16 +1,13 @@
 # Understand changes before committing
 
 ```text
-Walk me through my uncommitted changes. Inspect git status, staged and unstaged
-diffs and relevant untracked files. Skip secrets and generated noise. Keep
-the working tree and Git index unchanged. Never stage, unstage or commit.
+Inspect git status, staged and unstaged diffs, and relevant untracked files.
+Skip secrets. Leave the working tree and index untouched. I'll commit myself.
 
-Propose small coherent commits in dependency order. Explain only the first
-group now. Show the files and relevant hunks, what changed, how it works,
-why the change matters and how to verify it. Teach unfamiliar concepts from
-the basics. Flag mixed hunks and anything that should stay out of the commit.
+Group changes into small commits in dependency order. Walk me through the
+first group only. Explain key hunks, why they matter and how to verify them.
+Flag mixed hunks and files to exclude.
 
 Suggest a one-line commit message and ask one question to check my understanding.
-Wait for my answer and questions. I will commit the changes myself. When I say
-"next", inspect the current diff again and continue with the next group.
+Wait for "next", then recheck the diff before explaining the next group.
 ```
